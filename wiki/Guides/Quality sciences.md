@@ -9,8 +9,6 @@ In order to be competitive, quality sciences should make used of advanced voidin
 
 If uncommon science is produced, it is beneficial to siphon off the Q3 rare materials as well and produce Q3 science with those.
 
-
-
 Using quality science is beneficial for UPS at the labs: less inserters swings, less lab time.
 
 Current results (before savings on the hub and transport lanes):
@@ -37,10 +35,22 @@ Aquilo: Mixed is ahead. Likely best to siphon off q3 ice from Fulgora and produc
 
 Prom: Quality not an option
 
-
-
 Summary: Mixed quality Q2+Q3 is best if going for quality, Q4/Q5 amounts are too small to be beneficial. Train voiding is very beneficial.
 
 Mixed quality sciences: RGBY, Vulcanus, Fulgora, Aquilo, Space Science (?)
 
 Common quality sciences: Military, Production, Gleba, Promethium
+
+
+
+Advanced recycling methods:
+
+DI into recycler using wagon/silo
+
+Lava
+
+Trains
+
+Railgun
+
+Emilios pet biter
