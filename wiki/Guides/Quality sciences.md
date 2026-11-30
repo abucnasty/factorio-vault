@@ -1,6 +1,3 @@
----
-draft: true
----
 Any quality science above rare is unviable for UPS.
 
 Quality sciences achieve quality by producing quality inputs at the lowest level that are then processed "normally".
