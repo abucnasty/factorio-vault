@@ -12,3 +12,5 @@ active state
 pollution values
 
 expansion candidates
+
+UPS breakdowns: what is in what category, special cases
