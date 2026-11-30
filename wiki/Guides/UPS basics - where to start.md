@@ -48,7 +48,7 @@ Another important lategame method of avoiding to belt high volume items is to bu
 
 ## B. Inserter clocking
 
-The second main method to optimise your UPS is to clock inserters. In any base, inserters are the single most expensive category of entities. Inserters are very well optimised but they are also what holds a Factorio base together. They work always, under any condition, in any configuration. If you put an inserter down, it will do the job. But in a megabase where UPS becomes a concern, you actually don't need inserters to be able to work always under any condition in any configuration. You only need to work them in the very specific situation you put the inserter in. [UPS Wiki: How inserters sleep and wake](https://abucnasty.dev/wiki/how-inserters-sleep-and-wake)
+The second main method to optimise your UPS is to clock inserters. In any base, inserters are the single most expensive category of entities. Inserters are very well optimised but they are also what holds a Factorio base together. They work always, under any condition, in any configuration. If you put an inserter down, it will do the job. But in a megabase where UPS becomes a concern, you actually don't need inserters to be able to work always under any condition in any configuration. You only need to work them in the very specific situation you put the inserter in. 
 
 And that is where clocking come in. Simple put, you cripple the inserter to no longer be the jack of all trades. You limit the inserter to only do this one job you put it on. This is done via circuits. Instead of having the game determine if an inserter has something to do, you use circuits to make those decisions beforehand and enable the inserter only when there is something for the inserter to do.
 
@@ -56,7 +56,15 @@ As a result, clocking requires a lot of work to be put into: You need to underst
 
 That's also the reason why you should not start with clocking until you optimised your builds following the guidelines under A. The gains from clocking are smaller and harder to achieve compared to building in a more efficient manner.
 
-### I. How does clocking work?
+### I. Wake-up list debug view
+
+The main feature of inserters that is controlled by inserter clocking is the "wakeup list behavior". Simply put, inserters are not active all the time, they subscribe to wakeup-lists controlled by the machines or belts the inserter is taking items from or transferring items to.
+
+For more details on how inserters are controlled by the game engine, please refer to [UPS Wiki: How inserters sleep and wake .](https://abucnasty.dev/wiki/how-inserters-sleep-and-wake)
+
+Enabling "show-wakeup-lists" in the debug view shows you the lines which wakeup-lists the inserters are subscribed to. The color is only the direction of the subscription ("take from" or "insert into"). The debug view also shows the activity in the wakeup-lists by making the lines flicker. It is the flickering of the lines that costs UPS because each flicker means that the inserter checked if it has something to do. Stable lines do not cost UPS.
+
+### II. How does clocking work?
 
 Clocking means that the inserter is disabled via circuit network and only enabled when a condition set by the player is met. There are two main ways of how to clock an inserter. \[For a more in-depth description of clocking strategies, please refer to ADVANCED CLOCKING GUIDE].
 
@@ -66,7 +74,7 @@ Clocking means that the inserter is disabled via circuit network and only enable
 2. The more advanced method that yields the most UPS gains is basing the activation of the inserters on an actual ingame clock \[LINK: how to build a clock] as shown in the screenshot. For this method, you calculate every how many ticks an inserter needs to be active to for example put copper plates into your science assembler. If your red science assembler is consuming 10 copper plates a second and a stack inserter can input 16 plates at once, the inserter needs to be activate once every (16 items per swing) / (10 items per second) * (60 ticks per second) = (96 ticks per swing). In the simple case, you set a clock to run for 96 ticks and activate the inserter for at least 4 ticks if you grab from a belt or for 1 tick when transferring from a chest. If you have more inserters set to activate on the same condition, it is beneficial to put down a second decider combinator that evaluates if the inserters are to be activated. This way, the inserters get sent only "on or off" via the circuit network and not every inserter has to evaluate the condition by itself.
 3. An inserter in swing is always active. So with a clock you influence what an inserter does when it is stationary and looking at a machine or a belt. Changing the state of an inserter via circuits while in swing with items in its hand has no impact.
 
-### II. Where to start with clocking?
+### III. Where to start with clocking?
 
 Clocking is especially beneficial for inserters that are active often but not all the time. Connection inserters to a circuit network and clocking them costs control behavior time and circuit network time. It is not free and not in all situations clocking is actually an UPS improvement.
 
@@ -79,9 +87,7 @@ As most inserters are worth clocking, below follows a list of cases where clocki
 - Some items are difficult to clock due to low or limiting input and output buffers and/or odd ratios along the production chain. This is especially true for things produced in EMPs as they allow for 175% production bonus. This makes aligning inputs and outputs via clocking very difficult. Hence, red chips and supercapacitors/superconductors are very hard to clock.
 - Direct insertion from plastic into LDS and LDS into multiple yellow science assemblers is also difficult to clock.
 
-### III. Wake-up list debug view
-
-Enabling "show-wakeup-lists" in the debug view shows you the lines which wakeup-lists the inserters are subscribed to. The color is only the direction of the subscription ("take from" or "insert into"). The debug view also shows the activity in the wakeup-lists by making the lines flicker. It is the flickering of the lines that costs UPS because each flicker means that the inserter checked if it has something to do. Stable lines do not cost UPS.
+###
 
 ### IV. Best practices
 
