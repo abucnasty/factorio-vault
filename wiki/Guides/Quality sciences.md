@@ -41,8 +41,6 @@ Mixed quality sciences: RGBY, Vulcanus, Fulgora, Aquilo, Space Science (?)
 
 Common quality sciences: Military, Production, Gleba, Promethium
 
-
-
 Advanced recycling methods:
 
 DI into recycler using wagon/silo
@@ -53,4 +51,4 @@ Trains
 
 Railgun
 
-Emilios pet biter
+Emilios pet biter![[Screenshot-2026-11-30-100420-8e6f0e77.webp]]
