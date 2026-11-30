@@ -48,7 +48,7 @@ Another important lategame method of avoiding to belt high volume items is to bu
 
 ## B. Inserter clocking
 
-The second main method to optimise your UPS is to clock inserters. In any base, inserters are the single most expensive category of entities. Inserters are very well optimised but they are also what holds a Factorio base together. They work always, under any condition, in any configuration. If you put an inserter down, it will do the job. But in a megabase where UPS becomes a concern, you actually don't need inserters to be able to work always under any condition in any configuration. You only need to work them in the very specific situation you put the inserter in. 
+The second main method to optimise your UPS is to clock inserters. In any base, inserters are the single most expensive category of entities. Inserters are very well optimised but they are also what holds a Factorio base together. They work always, under any condition, in any configuration. If you put an inserter down, it will do the job. But in a megabase where UPS becomes a concern, you actually don't need inserters to be able to work always under any condition in any configuration. You only need to work them in the very specific situation you put the inserter in.
 
 And that is where clocking come in. Simple put, you cripple the inserter to no longer be the jack of all trades. You limit the inserter to only do this one job you put it on. This is done via circuits. Instead of having the game determine if an inserter has something to do, you use circuits to make those decisions beforehand and enable the inserter only when there is something for the inserter to do.
 
@@ -103,3 +103,25 @@ Below is a list of tips and tricks to make the clocking life easier and more eff
   Having a separate circuit network per signal also allows for easier inserter configuration. If there is only one signal in the network, you can set any inserter to activate if "anything > 0". So you don't need to check if the respective inserter has the right configuration because all inserters use the same configuration.
 - If you want to forward a signal and the wire can't reach, constant combinators are the cheapest option to forward wires. They are cheaper than power poles.
 - Disconnect the checkboxes for wire networks you don't need. So if you connect a green wire to an inserter to receive a signal, uncheck the "output" green wire connection.
+
+## C. Electric, heat and fluid networks
+
+Electric, heat and fluid networks are mulithreaded. Simply put, only the highest of the three is relevant for overall performance.
+
+### I. Electric networks
+
+It's best to have only one electric network per surface (surface = planet/platform/ship). Each electric network adds an overhead cost to the entire surface. Having anything not connected to an electric network, i.e., unpowered, is the most UPS expensive state of a building. The game is optimised for stuff that has power - anything that doesn't have power is constantly checking if power has come online and, hence, permanently active.
+
+### II. Heat networks
+
+This is for the most part only relevant for Aquilo. Theoretically, it also applies to nuclear power but should never be an issue there.
+
+Larger heat networks consume more UPS than smaller ones. So having one large heat network on Aquilo is more UPS expensive than several disconnected heat networks (opposite to the electric networks). Each heatpipe should also have as few connections as possible, e.g., building a "2-wide" heat pipe is worse than 2 1-wide heat pipes with a 1 tile gap between them.
+
+However, as heat networks in any base are typically smaller than the electric network cost, optimising heat network is usually not relevant. Only if your heat network cost is higher than your electric cost, you should urgently revisit Aquilo.
+
+### III. Fluid networks
+
+Each pipe network can fit within a box of 320x320 tiles. If you want to extend a pipe network beyond that size, you need pumps. Pumps are not that expensive but in a megabase, you often need a lot of them if you extend the 320-tile-limit. Try to build in a way that most fluids are produced and consumed with the same 320-tile-box.
+
+The pipe network appears to be updated for each connection to it. So buildings with multiple connections (e.g., foundries) you should only connect one of the ports to the fluid network. Having more than one port connected increases the fluid network cost. Again, in most bases due to the fluid network being smaller than the electric network, you can neglect this for the most part.
