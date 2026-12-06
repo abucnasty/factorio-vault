@@ -3,11 +3,21 @@ draft: true
 ---
 # Background
 
+## Unmitigated pollution is bad for UPS
+
 A megabase on Nauvis produces huge amounts of pollution. The resulting pollution cloud, if remaining unmitigated, would result in severe UPS issues.
 
 https://www.youtube.com/watch?v=FeqeIFdkc8I
 
-Why clock AG towers
+There are various ways to mitigate pollution (please refer to abucnastys video regarding the situation in 2.0):
+
+https://www.youtube.com/watch?v=OB-Sbfi9kIs
+
+With 2.1, you can no longer block spawns of biters. Biter domes are theoretically still possible in 2.1 if you accept biters spawning while the nest is recaptured. However, this has not been tested yet. The current main method to reduce pollution on Nauvis is using tree farms.
+
+## How do tree farms work?
+
+The main way pollution is absorb by trees is due to the trees dieing, i.e. going through the stages of ever losing leaves or getting greyer. The mechanic is described in the [Factorio Wiki](https://wiki.factorio.com/pollution#Trees).
 
 Spiral pattern
 
