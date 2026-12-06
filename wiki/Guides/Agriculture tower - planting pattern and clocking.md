@@ -37,9 +37,13 @@ Practically, a tree on Nauvis takes 10 minutes to grow (36,000 ticks). On averag
 
 ## Simple clocking
 
-The most simple method to clock an AG tower is to have it run for 1/3 of the time. The base could be 36,000 ticks / 47 fields \~ 766 ticks. So a clock with a base of 766 and a runtime of \~256 ticks will already get you some substantial UPS gains while only losing at worst a few percentage points of throughput.
+The most simple method to clock an AG tower is to have it run for 1/3 of the time. The base could be 36,000 ticks / 47 fields \~ 766 ticks. You can either clock the tower itself or the inserter taking from the tower. If you clock the tower, a clock with a base of 766 and a runtime of \~256 ticks will already get you some substantial UPS gains while only losing at worst a few percentage points of throughput. If you clock the inserter, the AG tower is indirectly clocked by having its output full. If the output is full, the AG tower will also be deactivated. If you clock the inserter, one inserter swing with a stack of 16 will be equivalent to 4 fields harvested (one trees gives 4 wood). So if you clock the inserter, you would activate the inserter for one tick every 4 x 766 = 3,064 ticks. For UPS purposes, both methods yield similar results.
 
+## Active for an entire harvest
 
+For Nauvis, the harvest of trees does not need to be spread out, unlike for Gleba, where "burst harvesting" once every five minutes is not desired. So, instead of having the AG tower harvest once per 766 ticks (or four fields once every 3,064 ticks), it has slight benefits to harvest everything at once: I.e, activate the AG tower once every 10 minutes for \~3.333 minutes. This is a general aspect about clocking: fewer and longer activations are better.
+
+# Advanced optimisation - planting pattern
 
 Spiral pattern
 
