@@ -21,6 +21,26 @@ The main way pollution is absorb by trees is due to the trees dieing, i.e. going
 
 This is where Agriculture towers come into play: New trees are planted, they die and absorb pollution and are replaced after 10 minutes automatically by new trees. Please note that for pollution absorption by dieing, the growth of the tree doesn't matter - a newly planted tree with 0% growth absorbs as much pollution as a fully grown tree.
 
+# UPS optimisation - AG tower clocking
+
+## Basics
+
+An Agriculture tower ("AG tower") is constantly scanning all of its fields if a fruit/tree is fully grown and can be harvested. The AG tower shows "Waiting for plants to grow". This behavior ensures the maximal throughput of the AG tower as fruit/trees are harvested as soon as possible. On the other hand, the AG tower is constantly active and costing UPS.
+
+To reduce the cost of the AG tower, it is beneficial to clock the AG tower so it is only active when there is actually stuff to harvest. Or put in other words: Instead of showing "Waiting for plants to grow", we want the AG tower to be deactivated. As any clocking method will not be able to perfectly match the growing cycle, clocking comes at the expense of a slight reduction in throughput for the AG tower.
+
+## Planting cycle
+
+The AG tower works by moving the arm to a plantable field, harvest the field, plant a new seed, wait for the next plant to grow, move the arm there etc. As the arm is actually moving to the new location, the exact time the AG tower needs to plant and harvest trees depends on the order in which the fields are worked.
+
+Practically, a tree on Nauvis takes 10 minutes to grow (36,000 ticks). On average, an AG towers needs to work for 1/3 of that time, so about 12,000 ticks, to plant and harvest all trees. So for the other 24,000 ticks, the tower can be deactivated.
+
+## Simple clocking
+
+The most simple method to clock an AG tower is to have it run for 1/3 of the time. The base could be 36,000 ticks / 47 fields \~ 766 ticks. So a clock with a base of 766 and a runtime of \~256 ticks will already get you some substantial UPS gains while only losing at worst a few percentage points of throughput.
+
+
+
 Spiral pattern
 
 Blueprint examples (Z1K)
