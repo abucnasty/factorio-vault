@@ -1,0 +1,20 @@
+---
+draft: true
+---
+Why clock AG towers
+
+Spiral pattern
+
+Blueprint examples (Z1K)
+
+Script
+
+```
+/c local E=defines.events.on_tower_planted_seed local S=storage if script.get_event_handler(E)and not(S.agri_spirals or S.agri_spiral)then game.print("Planting event already in use.")return end local J={}for id,s in pairs(S.agri_spirals and S.agri_spirals.jobs or{})do if s.tower.valid and s.ordering=="signal-1-outward-v1"then J[id]=s end end local function rank(e)local a,n={},0 for _,section in pairs(e.get_control_behavior().sections)do for _,f in pairs(section.filters)do local v=f.value local c=v and v.type=="virtual"and v.name:match("^signal%-(%w)$")if c and not a[c]then a[c],n=true,n+1 end end end if n==1 then return("123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"):find(next(a),1,true)end if n==2 and a["2"]then a["2"]=nil local k=("ABCDEFGHIJKL"):find(next(a),1,true)return k and k+35 end end local count=0 for _,surface in pairs(game.surfaces)do for _,t in pairs(surface.find_entities_filtered{type="agricultural-tower"})do local id,p=t.unit_number,t.position if not J[id]then local q,n={},0 for _,e in pairs(surface.find_entities_filtered{name="constant-combinator",force=t.force,area={{p.x-9.1,p.y-9.1},{p.x+9.1,p.y+9.1}}})do local x,y=(e.position.x-p.x)/3,(e.position.y-p.y)/3 if math.abs(x-math.floor(x+0.5))<0.01 and math.abs(y-math.floor(y+0.5))<0.01 then local k=rank(e)if not k or q[k]then q=nil;break end q[k],n={entity=e,position=e.position},n+1 end end if q and n==47 then J[id]={tower=t,queue=q,index=1,ordering="signal-1-outward-v1"}end end if J[id]then count=count+1 end end end S.agri_spiral=nil S.agri_spirals={jobs=J}local function done()for id,s in pairs(J)do if not s.tower.valid then J[id]=nil end end if not next(J)then S.agri_spirals=nil script.on_event(E,nil)game.print("Spirals complete; no active copies.")end end local function near(a,b)return math.abs(a.x-b.x)<=1 and math.abs(a.y-b.y)<=1 end local function advance(s)local t=s.tower local plants=t.owned_plants while s.queue[s.index]do local b,planted=s.queue[s.index],false for _,p in pairs(plants)do if p.valid and near(p.position,b.position)then planted=true;break end end if not planted then local inv=t.get_inventory(defines.inventory.agricultural_tower_input)inv.insert{name="tree-seed",count=1}if inv.get_item_count("tree-seed")==0 then game.print("No seed space at tower "..t.unit_number);return end if b.entity.valid and not b.entity.destroy()then game.print("Blocked tower "..t.unit_number)end return end s.index=s.index+1 end J[t.unit_number]=nil end script.on_event(E,function(e)local s=J[e.tower.unit_number]if s and e.plant and e.plant.valid and near(e.plant.position,s.queue[s.index].position)then s.index=s.index+1 advance(s)done()end end)game.print(count.." tower spirals.")for _,s in pairs(J)do advance(s)end done()
+```
+
+
+
+
+
+Text on how to use it
