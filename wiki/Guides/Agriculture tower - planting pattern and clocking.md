@@ -19,7 +19,7 @@ With 2.1, you can no longer block spawns of biters. Biter domes are theoreticall
 
 The main way pollution is absorb by trees is due to the trees dieing, i.e. going through the stages of ever losing leaves or getting greyer. The mechanic is described in the [Factorio Wiki](https://wiki.factorio.com/pollution#Trees). The passive absorption by (living) trees is basically irrelevant in comparison.
 
-This is where Agriculture towers come into play: New trees are planted, they die and absorb pollution and are replaced after 10 minutes automatically by new trees. Please note that for pollution absorption by dieing, the growth of the tree doesn't matter - a newly planted tree with 0% growth absorbs as much pollution as a fully grown tree.
+This is where Agriculture towers come into play: New trees are planted, they die and absorb pollution and are replaced after 10 minutes automatically by new trees. Please note that for pollution absorption by dieing, the growth of the tree doesn't matter - a newly planted tree with 0% growth absorbs as much pollution as a fully grown tree. On average, a tree absorbs 95-100 pollution (varies between 30 and 180) until it is dead. For a tree farm with 47 fields that are harvested every 10 minutes, this averages out to roughly 400-500 pollution per minute. \[exact long term test needed]
 
 # UPS optimisation - AG tower clocking
 
@@ -45,14 +45,44 @@ For Nauvis, the harvest of trees does not need to be spread out, unlike for Gleb
 
 # Advanced optimisation - planting pattern
 
-Spiral pattern
+## Planting order is retained
 
-Blueprint examples (Z1K)
+AG towers retain the planting order they first started with, unless the player interferes. AG towers generally start with a random planting pattern. However, the player can determine the planting order of the AG tower by blocking all fields with an entity (e.g., a constant combinator) and deleting those blocking entities in the desired order, one by one, waiting for the tower to plant, delete the next entity and so on.
 
-Script
+The AG tower will then keep this established planting order - even through power outages, output blocks etc. 
+
+## The spiral
+
+As a result, the player can determine a quick planting order. Through experimentation, the currently best known planting order appears to be a spiral. \[Insert screenshot] With the pattern depicted on the screenshot, the AG tower is able to complete a complete planting and harvesting cycle within 6060 ticks. This is basically twice as fast as with a random result. Determining the planting order does not remove all randomness however. As the exact planting spot within one field can differ, even with a fixed planting order, the duration for one planting cycle still varies.
+
+Hence, with 6060 ticks, the planting cycle is almost always completed. If you accept to have an AG tower now and then not fully complete the harvesting cycle, the planting cycle can be reduced down to 5800 ticks, improving performance but slightly reducing throughput. From preliminary tests it appears that the loss in throughput and the improvement in performance between 6060 and 5800 ticks basically net each other out. At least the difference is so small that no further exhaustive tests have been done so far.
+
+## UPS advantage
+
+The spiral provides a further \~30% improvement over a clocked AG tower setup, that harvests all trees in one go with a random pattern.
+
+![[summary-all-b7465f5c.webp]]![[summary-entity-cee5002f.webp]]
+
+## Script to force the planting order
+
+Determining the planting order manually for up to several thousand AGs tower individually is a rather time extensive not very fun task. Thankfully, the grand maester of UPS optimisation abucnasty created an ingame script that replaces this manual task.
+
+The following script is executed via the ingame console (disables achievements):
 
 ```
 /c local E=defines.events.on_tower_planted_seed local S=storage if script.get_event_handler(E)and not(S.agri_spirals or S.agri_spiral)then game.print("Planting event already in use.")return end local J={}for id,s in pairs(S.agri_spirals and S.agri_spirals.jobs or{})do if s.tower.valid and s.ordering=="signal-1-outward-v1"then J[id]=s end end local function rank(e)local a,n={},0 for _,section in pairs(e.get_control_behavior().sections)do for _,f in pairs(section.filters)do local v=f.value local c=v and v.type=="virtual"and v.name:match("^signal%-(%w)$")if c and not a[c]then a[c],n=true,n+1 end end end if n==1 then return("123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"):find(next(a),1,true)end if n==2 and a["2"]then a["2"]=nil local k=("ABCDEFGHIJKL"):find(next(a),1,true)return k and k+35 end end local count=0 for _,surface in pairs(game.surfaces)do for _,t in pairs(surface.find_entities_filtered{type="agricultural-tower"})do local id,p=t.unit_number,t.position if not J[id]then local q,n={},0 for _,e in pairs(surface.find_entities_filtered{name="constant-combinator",force=t.force,area={{p.x-9.1,p.y-9.1},{p.x+9.1,p.y+9.1}}})do local x,y=(e.position.x-p.x)/3,(e.position.y-p.y)/3 if math.abs(x-math.floor(x+0.5))<0.01 and math.abs(y-math.floor(y+0.5))<0.01 then local k=rank(e)if not k or q[k]then q=nil;break end q[k],n={entity=e,position=e.position},n+1 end end if q and n==47 then J[id]={tower=t,queue=q,index=1,ordering="signal-1-outward-v1"}end end if J[id]then count=count+1 end end end S.agri_spiral=nil S.agri_spirals={jobs=J}local function done()for id,s in pairs(J)do if not s.tower.valid then J[id]=nil end end if not next(J)then S.agri_spirals=nil script.on_event(E,nil)game.print("Spirals complete; no active copies.")end end local function near(a,b)return math.abs(a.x-b.x)<=1 and math.abs(a.y-b.y)<=1 end local function advance(s)local t=s.tower local plants=t.owned_plants while s.queue[s.index]do local b,planted=s.queue[s.index],false for _,p in pairs(plants)do if p.valid and near(p.position,b.position)then planted=true;break end end if not planted then local inv=t.get_inventory(defines.inventory.agricultural_tower_input)inv.insert{name="tree-seed",count=1}if inv.get_item_count("tree-seed")==0 then game.print("No seed space at tower "..t.unit_number);return end if b.entity.valid and not b.entity.destroy()then game.print("Blocked tower "..t.unit_number)end return end s.index=s.index+1 end J[t.unit_number]=nil end script.on_event(E,function(e)local s=J[e.tower.unit_number]if s and e.plant and e.plant.valid and near(e.plant.position,s.queue[s.index].position)then s.index=s.index+1 advance(s)done()end end)game.print(count.." tower spirals.")for _,s in pairs(J)do advance(s)end done()
 ```
 
-Text on how to use it
+## How the script works
+
+The script checks for any AG tower that has 47 constant combinators ("CC") with the configuration and placement as shown in the screenshot. The next time, all those AG towers start working, the script will delete the first CC, wait for the AG tower to plant, delete the next CC and so on. In practice, the following order of steps is advised to have the implementation work smoothly:
+
+1. Place and build the AG towers with the CC pattern as depicted in the screenshot (please also refer to the example blueprint book).
+2. Saturate the belts with seeds. It is important that the AG towers never run out of seeds once the setup is started - running out of seeds will "offset" the spiral pattern, the restriction through the clock will prevent the AG tower from "catching up".
+3. Wait for the AG towers to be in their "off period", i.e., deactivated via the clock.
+4. Start the script via console
+5. Watch in amazement when upon the next planting cycle, the AG towers start working while the CC magically disappear.
+
+If something goes wrong, no harm is done. Just paste the blueprint over the AG towers and start the script again. The script will only apply to those AG towers with the CC pattern. Any other AG towers will remain untouched by the script. That way, you can extend your AG towers over time and launch the script for each batch of newly built AG towers without interfering with the already existing ones.
+
+Important note: The script only works on AG towers that have 47 fields. As no trees can be planted on landfill, "partial" AG towers with less fields due to landfill will be ignored by the script.
