@@ -55,6 +55,8 @@ The AG tower will then keep this established planting order - even through power
 
 As a result, the player can determine a quick planting order. Through experimentation, the currently best known planting order appears to be a spiral. \[Insert screenshot] With the pattern depicted on the screenshot, the AG tower is able to complete a complete planting and harvesting cycle within 6060 ticks. This is basically twice as fast as with a random result. Determining the planting order does not remove all randomness however. As the exact planting spot within one field can differ, even with a fixed planting order, the duration for one planting cycle still varies.
 
+![[AG-tower-spiral-2d41ae56.webp]]
+
 Hence, with 6060 ticks, the planting cycle is almost always completed. If you accept to have an AG tower now and then not fully complete the harvesting cycle, the planting cycle can be reduced down to 5800 ticks, improving performance but slightly reducing throughput. From preliminary tests it appears that the loss in throughput and the improvement in performance between 6060 and 5800 ticks basically net each other out. At least the difference is so small that no further exhaustive tests have been done so far.
 
 ## UPS advantage
