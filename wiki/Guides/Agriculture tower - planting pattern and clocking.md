@@ -87,3 +87,13 @@ The script checks for any AG tower that has 47 constant combinators ("CC") with 
 If something goes wrong, no harm is done. Just paste the blueprint over the AG towers and start the script again. The script will only apply to those AG towers with the CC pattern. Any other AG towers will remain untouched by the script. That way, you can extend your AG towers over time and launch the script for each batch of newly built AG towers without interfering with the already existing ones.
 
 Note: The script only works on AG towers that have 47 fields. As no trees can be planted on landfill, "partial" AG towers with less fields due to landfill will be ignored by the script.
+
+# Example blueprint
+
+[Example blueprints by atlan](https://factoriobin.com/post/jt03f0)
+
+The blueprint books contains an example of how tree farms can be setup. It has a starting module that does the seed production and excess burning (burning produces more pollution but consumes less UPS than recycling). The starting module can support up to 256 AG towers.
+
+There are two different follow up modules: a chunk aligned module and a maximum density module. They can be used such that the maximum density module is for the "inner" AG towers and the chunk aligned version can be used for the "outer" AG towers where the pollution pressure has dropped significantly.
+
+The blueprint book features a common clock per line of AG towers (other blueprints offset the clock for 6 sets of AG towers, as 6060 basically fits 6 times within 36359). The setup requires a lot of seeds to be started. LOTS. Instead of starting everything at once, you can set up just a couple of AG towers, let the seed belt fill up and extend over time.
