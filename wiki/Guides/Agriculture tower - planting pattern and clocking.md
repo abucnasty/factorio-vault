@@ -36,7 +36,7 @@ Practically, a tree on Nauvis takes 10 minutes to grow (36,000 ticks). On averag
 
 The most simple method to clock an AG tower is to have it run for 1/3 of the time. The base could be 36,000 ticks / 47 fields \~ 766 ticks. You can either clock the tower itself or the inserter taking from the tower. If you clock the tower, a clock with a base of 766 and a runtime of \~256 ticks will already get you some substantial UPS gains while only losing at worst a few percentage points of throughput. If you clock the inserter, the AG tower is indirectly clocked by having its output full. If the output is full, the AG tower will also be deactivated. If you clock the inserter, one inserter swing with a stack of 16 will be equivalent to 4 fields harvested (one trees gives 4 wood). So if you clock the inserter, you would activate the inserter for one tick every 4 x 766 = 3,064 ticks. For UPS purposes, both methods yield similar results.
 
-Only the condition "Enable if" is used. The options "Enable harvesting condition" and "Enable planting condition" appear to have no impact on the UPS cost of AG towers. However, this has not been investigated in detail so far.
+Only the condition "Enable if" is used. The options "Enable harvesting condition" and "Enable planting condition" appear to have no impact on the UPS cost of AG towers. Hence, they should only be useful for non-UPS-optimisation purposes.
 
 ## Active for an entire harvest
 
