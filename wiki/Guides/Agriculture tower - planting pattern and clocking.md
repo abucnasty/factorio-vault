@@ -14,7 +14,7 @@ With 2.1, you can no longer block spawns of biters. Biter domes are theoreticall
 
 ## How do tree farms work?
 
-The main way pollution is absorb by trees is due to the trees dieing, i.e. going through the stages of ever losing leaves or getting greyer. The mechanic is described in the [Factorio Wiki](https://wiki.factorio.com/pollution#Trees). The passive absorption by (living) trees is basically irrelevant in comparison.
+The main way pollution is absorb by trees is due to the trees dying, i.e. going through the stages of ever losing leaves or getting greyer. The mechanic is described in the [Factorio Wiki](https://wiki.factorio.com/pollution#Trees). The passive absorption by (living) trees is basically irrelevant in comparison.
 
 This is where Agriculture towers come into play: New trees are planted, they die and absorb pollution and are replaced after 10 minutes automatically by new trees. Please note that for pollution absorption by dieing, the growth of the tree doesn't matter - a newly planted tree with 0% growth absorbs as much pollution as a fully grown tree. On average, a tree absorbs 95-100 pollution (varies between 30 and 180) until it is dead. For a tree farm with 47 fields that are harvested every 10 minutes, this averages out to roughly 400-500 pollution per minute. \[exact long term test needed]
 
