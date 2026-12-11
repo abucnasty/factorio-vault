@@ -23,6 +23,10 @@ Every time the inserter gets an updated through one of the wakeup-lists it is su
 
 ## Show-time-usage
 
+The summary of what in your base is actually costing UPS. This is the main menu you use to determine how to optimise your base.
+
+Please be aware that the game code to obtain this data is not perfect and only a (pretty good) approximation of what is happening.
+
 ## Show-entity-time-usage
 
 ## Show-active-state
@@ -54,3 +58,7 @@ Shows the count of living trees in a chunk (no dead trees). Can be helpful to se
 ## Show-enemy-expansion-candidate-chunks
 
 Shows all chunks where biters could expand to. This is very helpful to verify if you cleared all biters of your map. If there are no more expansion-candidate-chunks displayed on your map, no more enemies will appear.
+
+## Show-tile-grid
+
+Shows the tile grid of the game. Small black lines separate tiles. The thicker black lines separate chunks. A chunk is the base grid which many of the game mechanics are based on. E.g., for common radar with a continuous radar coverage of 3 that means that the three chunks around the chunk the radar is built in are revealed. It doesn't matter where in a chunk the radar is built.
