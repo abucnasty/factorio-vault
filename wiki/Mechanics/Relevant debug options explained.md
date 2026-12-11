@@ -87,3 +87,7 @@ Shows all chunks where biters could expand to. This is very helpful to verify if
 ## Show-tile-grid
 
 Shows the tile grid of the game. Small black lines separate tiles. The thicker black lines separate chunks. A chunk is the base grid which many of the game mechanics are based on. E.g., for common radar with a continuous radar coverage of 3 that means that the three chunks around the chunk the radar is built in are revealed. It doesn't matter where in a chunk the radar is built.
+
+## Show-selected-asteroid-collector-tracking
+
+If you hover over an asteroid collector, you can see what the asteroid collector is tracking. Can help in determining how and where promethium chunks are missed. An asteroid collector filtered for promethium will only track promethium chunks -> as a result, this option is indirectly highlighting promethium chunks.
