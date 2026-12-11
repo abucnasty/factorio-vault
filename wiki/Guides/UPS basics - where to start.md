@@ -12,6 +12,8 @@ Only once you have your build streamlined, it is worthwile to look into clocking
 
 Each tick Factorio has to calculate the state of the game and advance everything one tick forward: Machines, items, belts, inserters etc. The calculation of these things takes time. Factorio runs at 60 updates per second, so the game has 1/60 * 1000 = \~16.667 milliseconds to calculate and render each frame. If the game takes longer than 16.667 milliseconds for an update, the game starts to run slower than 60 UPS. Instead, the game runs the simulation at the maximum speed your computer can handle. With the game being based on 60 updates per second, if your computer can only render 30 updates per real life second, one game second will take two real life seconds. This also means, that your FPS will drop below 60 as a new frame can only be generated if the game updates.
 
+You can view your UPS and the breakdown of the UPS via the [debug options](https://abucnasty.dev/wiki/relevant-debug-options-explained).
+
 Therefore, to keep the game at 60 UPS (and thus, at 60 FPS), you have to reduce the amount of calculations the game has to do each tick. And that is the first and most important rule of UPS optimisation:
 
 ## A. Achieve the same outcome while doing less stuff.
