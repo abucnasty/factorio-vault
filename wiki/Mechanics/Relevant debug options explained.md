@@ -1,6 +1,3 @@
----
-draft: true
----
 # Debug options
 
 Factorio features debug options that allow the player to observe directly how many aspects of the game work in their current base.
@@ -32,7 +29,7 @@ The numbers are to be read as: average / minimum / maximum.
 The breakdown of the update time in the various categories (the most relevant ones are explained below) is not complete. There is some overhead that is part of the total sum of the update time but not part of any of the breakdown categories. But it appears that almost everything that can be influenced by the player has its own breakdown.
 
 - Control behaviors: The updates within your circuit networks, e.g., clocks running or activation of entities.
-- Transport lines: Belts, splitters etc. Long belts are very cheap. The UPS cost for transport lines is mostly determined by the amount of line breaks (e.g., splitters or different belts connecting) as well as how many inserters are taking from belts. 
+- Transport lines: Belts, splitters etc. Long belts are very cheap. The UPS cost for transport lines is mostly determined by the amount of line breaks (e.g., splitters or different belts connecting) as well as how many inserters are taking from belts.
 - Electric+heat+fluit+circuit: Only the highest of those metrics is the bottleneck for UPS, basically always the electric network. If the electric network is not the most expensive in this category, you really need to optimise your fluid or heat networks.
 - Entity update: The sum of everything in "show-entity-usage"
 - Space platform: basically the asteroid chunks (i.e., the stuff that is left after you shot down the asteroids) all around the platform and the collision of those chunks with the space platform.
@@ -45,10 +42,17 @@ It appears that some part of the robotics network activity is in the "other" cat
 
 The breakdown of the time usage of all entities, i.e., all the stuff placed by the player except for pipes, belts, wires and electricity. Most of it is self-explanatory, hence,in the following only some stuff is highlighted.
 
-Compared to show-time-usage, there are now four numbers instead of three: average / minimum / maximum, currently active entities
+Compared to show-time-usage, there are now four numbers instead of three: average / minimum / maximum, **currently active entities**
 
 - Furnaces: This includes recyclers. A "furnace" basically is a machine where the recipe is determined by the input.
 - Assembling machine: Basically any production machine that is not a furnace, e.g., assemblers, foundries, emps, cryo plants, refineries, chemplants, biochambers, biter spawners
+- Labs and agriculture towers have their own category
+- Projectile: Anything that starts with a projectile, .e.g, a rocket or a railgun shell being shot. This includes that asteroids are hit, destroyed and the remains of the asteroid have new trajectories that are also calculated
+- Asteroid: Calculation of the asteroids (asteroid chunks are included in "Space platform" in show-time-usage)
+- Beam: Lasers
+- Reactor: Nuclear reactors and heating towers
+- Roboport: Only the roboports. Construction and logistic bots are in "Logistic/construction manager" in show-time-usage.
+- Radar: Only the radar, the scanning/reveal activity is in "Chart update" in show-time-usage.
 
 ## Show-active-state
 
