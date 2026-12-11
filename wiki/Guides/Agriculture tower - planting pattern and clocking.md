@@ -32,11 +32,22 @@ The AG tower works by moving the arm to a plantable field, harvest the field, pl
 
 Practically, a tree on Nauvis takes 10 minutes to grow (36,000 ticks). On average, an AG towers needs to work for 1/3 of that time, so about 12,000 ticks, to plant and harvest all trees. So for the other 24,000 ticks, the tower can be deactivated.
 
+## The circuit options
+
+The UPS optimal way to control AG towers is by using the "Enable if" option. 
+
+Below is the timeseries of an empty plot that gets filled with trees (first \~13k ticks), then the tower is on standby while the trees are growing.
+
+- T: Tower gets disabled.
+- H: Harvesting is disabled.
+- P: Planting is disabled.
+- P+H: Planting and harvesting is disabled.
+
+![[1-timeseries-benchmark-agriTower-enableT-e965e5e9.webp]]The conclusion is, that the tower trying to plant new trees appears to be the expensive part. Disabling the harvest has no UPS impact. Disabling planting has a large UPS impact. Disabling the tower has the highest UPS impact.
+
 ## Simple clocking
 
 The most simple method to clock an AG tower is to have it run for 1/3 of the time. The base could be 36,000 ticks / 47 fields \~ 766 ticks. You can either clock the tower itself or the inserter taking from the tower. If you clock the tower, a clock with a base of 766 and a runtime of \~256 ticks will already get you some substantial UPS gains while only losing at worst a few percentage points of throughput. If you clock the inserter, the AG tower is indirectly clocked by having its output full. If the output is full, the AG tower will also be deactivated. If you clock the inserter, one inserter swing with a stack of 16 will be equivalent to 4 fields harvested (one trees gives 4 wood). So if you clock the inserter, you would activate the inserter for one tick every 4 x 766 = 3,064 ticks. For UPS purposes, both methods yield similar results.
-
-Only the condition "Enable if" is used. The options "Enable harvesting condition" and "Enable planting condition" appear to have no impact on the UPS cost of AG towers. Hence, they should only be useful for non-UPS-optimisation purposes.
 
 ## Active for an entire harvest
 
