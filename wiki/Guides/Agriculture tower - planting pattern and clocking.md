@@ -52,11 +52,13 @@ The AG tower will then keep this established planting order - even through power
 
 ## The spiral
 
-As a result, the player can determine a quick planting order. Through experimentation, the currently best known planting order appears to be a spiral. \[Insert screenshot] With the pattern depicted on the screenshot, the AG tower is able to complete a complete planting and harvesting cycle within 6060 ticks. This is basically twice as fast as with a random result. Determining the planting order does not remove all randomness however. As the exact planting spot within one field can differ, even with a fixed planting order, the duration for one planting cycle still varies.
+As a result, the player can determine a quick planting order. Through thought experiment, the currently best known planting order appears to be a spiral. With the pattern depicted on the screenshot, the AG tower is able to complete a complete planting and harvesting cycle within 6060 ticks. This is basically twice as fast as with a random result. Determining the planting order does not remove all randomness however. As the exact planting spot within one field can differ, even with a fixed planting order, the duration for one planting cycle still varies. It has not been tested if better patterns exist.
 
 ![[AG-tower-spiral-2d41ae56.webp]]
 
 Hence, with 6060 ticks, the planting cycle is almost always completed. If you accept to have an AG tower now and then not fully complete the harvesting cycle, the planting cycle can be reduced down to 5800 ticks, improving performance but slightly reducing throughput. From preliminary tests it appears that the loss in throughput and the improvement in performance between 6060 and 5800 ticks basically net each other out. At least the difference is so small that no further exhaustive tests have been done so far.
+
+If you want to be on the safe side regarding completion of a planting cycle, current status of testing is that with 6120 ticks active out of 36720 ticks, there are potentially no incomplete cycles anymore.
 
 ## UPS advantage
 
