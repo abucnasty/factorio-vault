@@ -93,7 +93,7 @@ Note: The script only works on AG towers that have 47 fields. As no trees can be
 
 [Example blueprints by atlan](https://factoriobin.com/post/jt03f0)
 
-The blueprint books contains an example of how tree farms can be setup. It has a starting module that does the seed production and excess burning (burning produces more pollution but consumes less UPS than recycling). The starting module can support up to 256 AG towers.
+The blueprint books contains an example of how tree farms can be setup. It has a starting module that does the seed production and excess burning (burning produces more pollution but consumes less UPS than recycling). The starting module can support up to 254 AG towers (up to 258 if you want to stretch it and sometimes having the first AG towers being output blocked).
 
 There are two different follow up modules: a chunk aligned module and a maximum density module. They can be used such that the maximum density module is for the "inner" AG towers and the chunk aligned version can be used for the "outer" AG towers where the pollution pressure has dropped significantly.
 
