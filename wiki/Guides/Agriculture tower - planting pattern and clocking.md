@@ -34,7 +34,7 @@ Practically, a tree on Nauvis takes 10 minutes to grow (36,000 ticks). On averag
 
 ## The circuit options
 
-The UPS optimal way to control AG towers is by using the "Enable if" option. 
+The UPS optimal way to control AG towers is by using the "Enable if" option.
 
 Below is the timeseries of an empty plot that gets filled with trees (first \~13k ticks), then the tower is on standby while the trees are growing.
 
@@ -73,7 +73,7 @@ If you want to be on the safe side regarding completion of a planting cycle, cur
 
 ## UPS advantage
 
-The spiral provides a further \~30% improvement over a clocked AG tower setup, that harvests all trees in one go with a random pattern.
+The spiral provides a further ~30% improvement over a clocked AG tower setup, that harvests all trees in one go with a random pattern. [Detailed benchmark](https://abucnasty.dev/benchmarks/tree-planting-clocks).
 
 ![[summary-all-b7465f5c.webp]]![[summary-entity-cee5002f.webp]]
 
